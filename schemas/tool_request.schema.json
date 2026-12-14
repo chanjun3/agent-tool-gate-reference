@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ToolRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "tool", "args", "dry_run"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "tool_request.v1" },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9._-]+$"
+        }
+      }
+    },
+    "args": {
+      "type": "object",
+      "description": "Tool-specific args. Strict validation happens in per-tool schema later."
+    },
+    "dry_run": { "type": "boolean" },
+    "timeout_sec": { "type": "integer", "minimum": 1, "maximum": 600, "default": 60 },
+    "sensitivity": { "type": "string", "enum": ["public", "internal", "confidential", "pii"], "default": "internal" },
+    "artifact_ref": { "type": "string", "maxLength": 512 }
+  }
+}

@@ -1,0 +1,12 @@
+[project]
+name = "agent-tool-gate-reference"
+version = "0.1.0.dev0"
+requires-python = ">=3.12"
+dependencies = ["jsonschema==4.26.0"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
